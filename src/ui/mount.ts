@@ -2,6 +2,7 @@ import type { ApiFeedbackState, FeedbackUiHandle } from '../core/state';
 import { submitFeedback } from '../submit/submitter';
 import { feedbackStyles } from './styles';
 import { captureScreen } from './screenshot';
+import { bindThemeColor } from './theme';
 
 const closeIconSvg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -21,6 +22,10 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
   const shadow = host.attachShadow({ mode: 'open' });
   let screenshot: Blob | undefined;
   let screenshotUrl: string | undefined;
+
+  // 先让宿主继承页面的 CSS 变量，再渲染带过渡效果的按钮。
+  document.body.appendChild(host);
+  const unbindTheme = bindThemeColor(host, state.options.themeColor);
 
   shadow.innerHTML = `
     <style>${feedbackStyles}</style>
@@ -79,8 +84,6 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
       <img class="af-image-viewer__image" alt="屏幕截图大图" />
     </div>
   `;
-
-  document.body.appendChild(host);
 
   const labels = state.options.labels;
   const toast = getElement<HTMLElement>(shadow, '.af-toast');
@@ -352,6 +355,7 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
       clearScreenshot();
       clearPendingErrors();
       state.window.document.removeEventListener('keydown', handleDocumentKeydown);
+      unbindTheme?.();
       host.remove();
     }
   };

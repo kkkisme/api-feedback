@@ -1,6 +1,6 @@
 {
   "name": "@linsy-utils/api-feedback",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Framework-agnostic API error feedback SDK with business-defined feedback triggers.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -43,7 +43,7 @@
     "happy-dom": "^15.11.7",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
-    "vite": "^6.0.7",
-    "vitest": "^2.1.8"
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
   }
 }

@@ -10,12 +10,43 @@ export const feedbackStyles = `
   --af-accent: #2680eb;
   --af-accent-strong: #1769d1;
   --af-accent-soft: #eaf4ff;
+  --af-action: var(--af-accent-strong);
   --af-accent-ink: #ffffff;
   --af-danger: #ba1a1a;
   --af-success: #137333;
   --af-shadow: 0 26px 72px rgba(24, 32, 44, 0.2), 0 8px 24px rgba(24, 32, 44, 0.14);
   --af-soft-shadow: 0 14px 34px rgba(24, 32, 44, 0.15), 0 2px 10px rgba(24, 32, 44, 0.1);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  :host(.is-themed) {
+    --af-accent-strong: color-mix(in srgb, var(--af-accent) 82%, black);
+    --af-accent-soft: color-mix(in srgb, var(--af-accent) 9%, white);
+    --af-theme-hover: var(--af-accent-strong);
+    --af-theme-soft-hover: color-mix(in srgb, var(--af-accent) 16%, white);
+    --af-theme-tint: color-mix(in srgb, var(--af-accent) 3%, white);
+    --af-theme-focus: color-mix(in srgb, var(--af-accent) 28%, transparent);
+    --af-theme-halo: color-mix(in srgb, var(--af-accent) 14%, transparent);
+    --af-theme-shadow: color-mix(in srgb, var(--af-accent) 20%, transparent);
+    --af-theme-border: color-mix(in srgb, var(--af-accent) 26%, transparent);
+    --af-theme-border-hover: color-mix(in srgb, var(--af-accent) 42%, transparent);
+  }
+}
+
+@supports not (color: color-mix(in srgb, black, white)) {
+  :host(.is-themed) {
+    --af-accent-strong: var(--af-accent);
+    --af-accent-soft: var(--af-bg);
+    --af-theme-hover: var(--af-accent);
+    --af-theme-soft-hover: var(--af-line);
+    --af-theme-tint: var(--af-bg);
+    --af-theme-focus: var(--af-accent);
+    --af-theme-halo: transparent;
+    --af-theme-shadow: transparent;
+    --af-theme-border: var(--af-accent);
+    --af-theme-border-hover: var(--af-accent);
+  }
 }
 
 * {
@@ -107,7 +138,7 @@ svg {
   padding: 0;
   border: 0;
   border-radius: 0;
-  color: var(--af-accent-strong);
+  color: var(--af-action);
   font-size: 13px;
   line-height: 18px;
   font-weight: 700;
@@ -117,12 +148,12 @@ svg {
 }
 
 .af-toast__action:hover {
-  color: #1459b8;
+  color: var(--af-theme-hover, #1459b8);
   background: transparent;
 }
 
 .af-toast__action:focus-visible {
-  outline: 2px solid rgba(38, 128, 235, 0.3);
+  outline: 2px solid var(--af-theme-focus, rgba(38, 128, 235, 0.3));
   outline-offset: 3px;
 }
 
@@ -153,7 +184,7 @@ svg {
 
 .af-toast__close:focus-visible,
 .af-icon-button:focus-visible {
-  outline: 3px solid rgba(38, 128, 235, 0.26);
+  outline: 3px solid var(--af-theme-focus, rgba(38, 128, 235, 0.26));
   outline-offset: 3px;
 }
 
@@ -169,7 +200,7 @@ svg {
   color: var(--af-accent-ink);
   background: var(--af-accent);
   font-weight: 700;
-  box-shadow: 0 10px 20px rgba(38, 128, 235, 0.2);
+  box-shadow: 0 10px 20px var(--af-theme-shadow, rgba(38, 128, 235, 0.2));
 }
 
 .af-button--primary:hover {
@@ -315,7 +346,7 @@ svg {
 
 .af-textarea:focus {
   border-color: var(--af-accent);
-  box-shadow: 0 0 0 3px rgba(38, 128, 235, 0.14);
+  box-shadow: 0 0 0 3px var(--af-theme-halo, rgba(38, 128, 235, 0.14));
 }
 
 .af-help {
@@ -345,7 +376,7 @@ svg {
 .af-capture:hover {
   border-color: var(--af-accent);
   color: var(--af-accent-strong);
-  background: #dcebff;
+  background: var(--af-theme-soft-hover, #dcebff);
 }
 
 .af-preview {
@@ -369,7 +400,7 @@ svg {
 }
 
 .af-preview__button:focus-visible {
-  outline: 3px solid rgba(38, 128, 235, 0.28);
+  outline: 3px solid var(--af-theme-focus, rgba(38, 128, 235, 0.28));
   outline-offset: 2px;
 }
 
@@ -415,7 +446,7 @@ svg {
 }
 
 .af-preview__remove:focus-visible {
-  outline: 3px solid rgba(38, 128, 235, 0.28);
+  outline: 3px solid var(--af-theme-focus, rgba(38, 128, 235, 0.28));
   outline-offset: 2px;
 }
 
@@ -525,7 +556,7 @@ svg {
   max-width: min(320px, calc(100vw - 48px));
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(38, 128, 235, 0.26);
+  border: 1px solid var(--af-theme-border, rgba(38, 128, 235, 0.26));
   border-radius: 999px;
   color: var(--af-ink);
   background: #fff;
@@ -548,12 +579,12 @@ svg {
 }
 
 .af-minimized:hover {
-  border-color: rgba(38, 128, 235, 0.42);
-  background: #f8fbff;
+  border-color: var(--af-theme-border-hover, rgba(38, 128, 235, 0.42));
+  background: var(--af-theme-tint, #f8fbff);
 }
 
 .af-minimized:focus-visible {
-  outline: 3px solid rgba(38, 128, 235, 0.26);
+  outline: 3px solid var(--af-theme-focus, rgba(38, 128, 235, 0.26));
   outline-offset: 3px;
 }
 

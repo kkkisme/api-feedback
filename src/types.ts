@@ -15,6 +15,8 @@ export interface ApiFeedbackOptions {
   ignoreUrls?: IgnoreUrlMatcher[];
   maxBodyLength?: number;
   toastCooldownMs?: number;
+  /** CSS 颜色值、变量名（--primary-color）或变量引用（var(--primary-color)）。 */
+  themeColor?: string;
   redactKeys?: string[];
   labels?: Partial<ApiFeedbackLabels>;
 }

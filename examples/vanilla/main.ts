@@ -51,8 +51,16 @@ window.fetch = async (input, init) => {
   return originalFetch(input, init);
 };
 
+const themePicker = document.querySelector<HTMLInputElement>('#theme-color')!;
+function updateTheme() {
+  document.documentElement.style.setProperty('--primary-color', themePicker.value);
+}
+updateTheme();
+themePicker.addEventListener('input', updateTheme);
+
 const feedback = installApiFeedback({
   appId: 'order-center',
+  themeColor: '--primary-color',
   submit: async (payload) => {
     renderSubmittedPayload(payload);
   },
