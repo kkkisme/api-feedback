@@ -7,6 +7,14 @@ export type IgnoreUrlMatcher =
   | RegExp
   | ((url: string, context: CapturedApiContext) => boolean);
 
+/** 提示条距视口边缘的像素数。同一方向同时设置两边时，优先 top 和 left。 */
+export interface ApiFeedbackToastPosition {
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+}
+
 export interface ApiFeedbackOptions {
   appId: string;
   endpoint?: string;
@@ -15,6 +23,8 @@ export interface ApiFeedbackOptions {
   ignoreUrls?: IgnoreUrlMatcher[];
   maxBodyLength?: number;
   toastCooldownMs?: number;
+  /** 默认顶部居中，距顶 24px，视口宽度不超过 520px 时距顶 12px。 */
+  toastPosition?: ApiFeedbackToastPosition;
   /** CSS 颜色值、变量名（--primary-color）或变量引用（var(--primary-color)）。 */
   themeColor?: string;
   redactKeys?: string[];

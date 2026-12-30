@@ -73,6 +73,8 @@ svg {
 }
 
 .af-toast {
+  --af-toast-x: -50%;
+  --af-toast-enter-y: -12px;
   position: fixed;
   top: 24px;
   left: 50%;
@@ -88,10 +90,21 @@ svg {
   border: 1px solid var(--af-line);
   border-radius: 12px;
   box-shadow: var(--af-soft-shadow);
-  transform: translate(-50%, -12px) scale(0.98);
+  transform: translate(var(--af-toast-x), var(--af-toast-enter-y)) scale(0.98);
   transform-origin: top center;
   opacity: 0;
   transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.af-toast.is-bottom {
+  --af-toast-enter-y: 12px;
+  top: auto;
+  transform-origin: bottom center;
+}
+
+.af-toast.is-aligned {
+  --af-toast-x: 0px;
+  width: max-content;
 }
 
 .af-toast::before {
@@ -106,11 +119,12 @@ svg {
 .af-toast.is-visible {
   display: flex;
   opacity: 1;
-  transform: translate(-50%, 0) scale(1);
+  transform: translate(var(--af-toast-x), 0) scale(1);
 }
 
 .af-toast__text {
   min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--af-ink);
   font-size: 13px;
   line-height: 18px;
@@ -661,7 +675,6 @@ svg {
 @media (max-width: 520px) {
   .af-toast {
     top: 12px;
-    left: 50%;
     max-width: calc(100vw - 24px);
   }
 

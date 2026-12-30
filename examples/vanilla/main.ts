@@ -61,6 +61,7 @@ themePicker.addEventListener('input', updateTheme);
 const feedback = installApiFeedback({
   appId: 'order-center',
   themeColor: '--primary-color',
+  toastPosition: { top: 80, right: 24 },
   submit: async (payload) => {
     renderSubmittedPayload(payload);
   },

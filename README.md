@@ -33,6 +33,7 @@ const feedback = installApiFeedback({
 | `submit` | — | 自定义提交函数，优先于 `endpoint` |
 | `shouldShowFeedback` | 不自动提示 | 根据请求、响应或异常决定是否提示，支持异步判断 |
 | `themeColor` | 蓝色 | 设置反馈入口、弹窗标题栏渐变和提交按钮的主色 |
+| `toastPosition` | 顶部居中 | 设置「立即反馈！」提示条距窗口边缘的距离，单位为 px |
 | `labels` | 内置中文文案 | 按需覆盖文案，如 `{ toastAction: '反馈问题', submit: '提交' }` |
 | `ignoreUrls` | `[]` | 忽略指定请求，数组元素支持字符串、正则或 `(url, context) => boolean` |
 | `toastCooldownMs` | `30000` | 同一错误在冷却期内不重复提示或记录，单位为毫秒 |
@@ -55,6 +56,21 @@ const feedback = installApiFeedback({
 - 跟随页面主题用 `themeColor: '--primary-color'` 或 `themeColor: 'var(--primary-color)'`。变量值改变时，反馈窗会实时换色。
 
 请将变量定义在 `:root` 或 `body` 上。反馈窗无法继承仅定义在 `#app` 内的变量。未配置、颜色无效或变量缺失时沿用默认配色。
+
+### 提示位置
+
+如果页面顶部已有错误消息，可以在 `installApiFeedback` 中设置 `toastPosition`，只移动「立即反馈！」提示条。反馈弹窗和最小化按钮的位置不变。
+
+| 配置 | 显示位置 |
+| --- | --- |
+| 不传 | 顶部居中，距顶 24px，窗口宽度 ≤ 520px 时距顶 12px |
+| `toastPosition: { top: 80 }` | 顶部居中，距顶 80px |
+| `toastPosition: { top: 80, right: 24 }` | 右上角，距顶 80px、距右 24px |
+| `toastPosition: { bottom: 32, left: 24 }` | 左下角，距底 32px、距左 24px |
+
+边距使用非负数字，支持 `0`。未指定左右边距时水平居中，未指定上下边距时沿用默认距顶值。上下同时设置时以 `top` 为准，左右同时设置时以 `left` 为准。
+
+如果边距过大或提示条会遮住最小化按钮，SDK 会自动调整提示位置。窗口变大后会恢复到设定的边距。
 
 ## 控制器方法
 

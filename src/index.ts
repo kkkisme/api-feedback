@@ -6,6 +6,7 @@ export type {
   ApiFeedbackReason,
   ApiFeedbackSubmitPayload,
   ApiFeedbackSubmitter,
+  ApiFeedbackToastPosition,
   ApiFeedbackUserInfo,
   CapturedApiContext,
   ShouldShowFeedback

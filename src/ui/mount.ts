@@ -3,6 +3,7 @@ import { submitFeedback } from '../submit/submitter';
 import { feedbackStyles } from './styles';
 import { captureScreen } from './screenshot';
 import { bindThemeColor } from './theme';
+import { createToastPositioner } from './toast-position';
 
 const closeIconSvg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -122,6 +123,9 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
     }
   };
 
+  const syncToastPosition = createToastPositioner(toast, minimizedButton, state.options.toastPosition);
+  if (syncToastPosition) state.window.addEventListener('resize', syncToastPosition);
+
   drawerTitle.textContent = labels.drawerTitle;
   minimizedTitle.textContent = labels.drawerTitle;
   toastText.textContent = labels.toastText;
@@ -167,8 +171,8 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
       return;
     }
 
-    syncToastOffset();
     toast.classList.add('is-visible');
+    syncToastPosition?.();
   }
 
   function closeToast(discardPendingErrors: boolean): void {
@@ -196,7 +200,7 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     minimizedButton.hidden = false;
-    syncToastOffset();
+    syncToastPosition?.();
     minimizedButton.focus();
   }
 
@@ -210,11 +214,7 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
 
   function hideMinimizedButton(): void {
     minimizedButton.hidden = true;
-    syncToastOffset();
-  }
-
-  function syncToastOffset(): void {
-    toast.classList.toggle('is-offset', !minimizedButton.hidden);
+    syncToastPosition?.();
   }
 
   async function handleCapture(): Promise<void> {
@@ -355,6 +355,7 @@ export function mountFeedbackUi(state: ApiFeedbackState): FeedbackUiHandle {
       clearScreenshot();
       clearPendingErrors();
       state.window.document.removeEventListener('keydown', handleDocumentKeydown);
+      if (syncToastPosition) state.window.removeEventListener('resize', syncToastPosition);
       unbindTheme?.();
       host.remove();
     }
